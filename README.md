@@ -51,7 +51,7 @@ Da mais específica para a mais genérica ([`sql/03_ouro.sql`](sql/03_ouro.sql))
 | Plantão não pago | trabalhou sábado e não há rubrica de plantão |
 | Feriado não pago | trabalhou feriado e não há rubrica de feriado |
 | Falta não descontada | pago acima do aprovado, exatamente pelos dias de falta |
-| Ajuste manual | pago diferente do aprovado sem outra explicação |
+| Diferença sem explicação | pago diferente do aprovado sem outra explicação |
 
 ## Como sei que funciona
 

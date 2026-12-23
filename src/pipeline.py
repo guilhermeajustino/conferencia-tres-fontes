@@ -11,7 +11,7 @@ ROTULOS = {
     "HORA_EXTRA_EM_DOBRO": "Hora extra em dobro", "APROVACAO_SEM_PONTO": "Aprovação sem ponto",
     "GESTOR_APROVOU_MENOS": "Gestor aprovou menos", "PLANTAO_NAO_PAGO": "Plantão não pago",
     "FERIADO_NAO_PAGO": "Feriado não pago", "FALTA_NAO_DESCONTADA": "Falta não descontada",
-    "AJUSTE_MANUAL": "Ajuste manual",
+    "AJUSTE_MANUAL": "Diferença sem explicação",
 }
 
 # cada consulta deve dar zero; se nao der, nada e publicado

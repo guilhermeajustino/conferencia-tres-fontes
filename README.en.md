@@ -41,7 +41,7 @@ From most specific to most generic ([`sql/03_ouro.sql`](sql/03_ouro.sql)):
 | `PLANTAO_NAO_PAGO` | Saturday shift not paid | worked Saturday, no shift pay item |
 | `FERIADO_NAO_PAGO` | Holiday not paid | worked a holiday, no holiday pay item |
 | `FALTA_NAO_DESCONTADA` | Absence not deducted | paid above approval by exactly the absent days |
-| `AJUSTE_MANUAL` | Manual adjustment | paid differs from approval with no other explanation |
+| `AJUSTE_MANUAL` | Unexplained difference | paid differs from approval with no other explanation |
 
 ## How I know it works
 
