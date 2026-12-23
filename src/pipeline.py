@@ -14,6 +14,16 @@ ROTULOS = {
     "AJUSTE_MANUAL": "Ajuste manual",
 }
 
+# cada consulta deve dar zero; se nao der, nada e publicado
+CHECAGENS = {
+    "folha sem pessoa fora do ponto": "SELECT count(*) FROM prata_pessoas WHERE matricula NOT IN (SELECT matricula FROM prata_ponto)",
+    "aprovacao de quem nao esta na folha": "SELECT count(*) FROM prata_aprovacoes WHERE matricula NOT IN (SELECT matricula FROM prata_pessoas)",
+    "batida com horas negativas ou acima de 16h": "SELECT count(*) FROM prata_ponto WHERE horas <= 0 OR horas > 16",
+    "horas de folha negativas": "SELECT count(*) FROM prata_folha WHERE horas < 0",
+    "pessoa repetida no resultado": "SELECT count(*) - count(DISTINCT matricula) FROM ouro_conferencia",
+    "pessoa perdida entre prata e ouro": "SELECT (SELECT count(*) FROM prata_pessoas) - (SELECT count(*) FROM ouro_conferencia)",
+}
+
 
 class QualidadeError(Exception):
     """Uma regra de qualidade falhou: melhor parar do que publicar numero errado."""
@@ -26,15 +36,7 @@ def executar(dados: pathlib.Path = RAIZ / "data", saida: pathlib.Path = RAIZ / "
         con.execute(sql.replace("{raw}", (dados / "raw").as_posix()).replace("{tolerancia}", str(TOLERANCIA)))
 
     um = lambda q: con.execute(q).fetchone()[0]
-    checagens = {
-        "folha sem pessoa fora do ponto": "SELECT count(*) FROM prata_pessoas WHERE matricula NOT IN (SELECT matricula FROM prata_ponto)",
-        "aprovacao de quem nao esta na folha": "SELECT count(*) FROM prata_aprovacoes WHERE matricula NOT IN (SELECT matricula FROM prata_pessoas)",
-        "batida com horas negativas ou acima de 16h": "SELECT count(*) FROM prata_ponto WHERE horas <= 0 OR horas > 16",
-        "horas de folha negativas": "SELECT count(*) FROM prata_folha WHERE horas < 0",
-        "pessoa repetida no resultado": "SELECT count(*) - count(DISTINCT matricula) FROM ouro_conferencia",
-        "pessoa perdida entre prata e ouro": "SELECT (SELECT count(*) FROM prata_pessoas) - (SELECT count(*) FROM ouro_conferencia)",
-    }
-    falhas = {nome: n for nome, q in checagens.items() if (n := um(q))}
+    falhas = {nome: n for nome, q in CHECAGENS.items() if (n := um(q))}
     if falhas:
         raise QualidadeError(f"checagens reprovadas: {falhas}")
 
